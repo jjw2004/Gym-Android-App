@@ -59,6 +59,29 @@ class AddEditActivity : AppCompatActivity() {
     // exercise names downloaded from wger.de - empty until the download finishes
     private var wgerNames: List<String> = emptyList()
 
+    // ---------- gym location ----------
+    private lateinit var locationText: TextView
+    private lateinit var setLocationButton: Button
+    private lateinit var removeLocationButton: Button
+
+    // where the gym is (null = no location picked)
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
+
+    // Opens MapPickerActivity and gets the picked location back when it closes
+    private val mapPicker =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                val data = result.data ?: return@registerForActivityResult
+                selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                selectedLongitude = data.getDoubleExtra("longitude", 0.0)
+                Timber.d("Location returned from map: $selectedLatitude, $selectedLongitude")
+                showLocation()
+            } else {
+                Timber.d("Map picker cancelled")
+            }
+        }
+
     // ---------- progress photos ----------
     private lateinit var beforePhotoImage: ImageView
     private lateinit var afterPhotoImage: ImageView
@@ -127,6 +150,23 @@ class AddEditActivity : AppCompatActivity() {
         afterPhotoImage =
             findViewById(R.id.afterPhotoImage)
 
+        locationText =
+            findViewById(R.id.locationText)
+
+        setLocationButton =
+            findViewById(R.id.setLocationButton)
+
+        removeLocationButton =
+            findViewById(R.id.removeLocationButton)
+
+        setLocationButton.setOnClickListener { openMapPicker() }
+
+        removeLocationButton.setOnClickListener {
+            selectedLatitude = null
+            selectedLongitude = null
+            showLocation()
+        }
+
         // tap a photo box to take or pick a photo
         beforePhotoImage.setOnClickListener { choosePhoto(before = true) }
         afterPhotoImage.setOnClickListener { choosePhoto(before = false) }
@@ -161,11 +201,15 @@ class AddEditActivity : AppCompatActivity() {
             afterPhotoUri = savedInstanceState.getString("afterPhotoUri")
             choosingBefore = savedInstanceState.getBoolean("choosingBefore", true)
             cameraFile = savedInstanceState.getString("cameraFile")?.let { File(it) }
+            // a Bundle can't hold a null Double, so a missing key means "no location"
+            selectedLatitude = savedInstanceState.takeIf { it.containsKey("latitude") }?.getDouble("latitude")
+            selectedLongitude = savedInstanceState.takeIf { it.containsKey("longitude") }?.getDouble("longitude")
         }
 
         loadWgerNames()
         updateDateButton()
         showPhotos()
+        showLocation()
 
         dateButton.setOnClickListener {
             showDatePicker()
@@ -259,6 +303,8 @@ class AddEditActivity : AppCompatActivity() {
         selectedDate = workout.date
         beforePhotoUri = workout.beforePhotoUri
         afterPhotoUri = workout.afterPhotoUri
+        selectedLatitude = workout.latitude
+        selectedLongitude = workout.longitude
 
         workout.exercises.forEach { addExerciseRow(it) }
     }
@@ -323,7 +369,9 @@ class AddEditActivity : AppCompatActivity() {
             date = selectedDate,
             exercises = exercises,
             beforePhotoUri = beforePhotoUri,
-            afterPhotoUri = afterPhotoUri
+            afterPhotoUri = afterPhotoUri,
+            latitude = selectedLatitude,
+            longitude = selectedLongitude
         )
 
         // the store calls validate() - if anything is wrong it throws an error instead of saving
@@ -366,6 +414,50 @@ class AddEditActivity : AppCompatActivity() {
             .distinctBy { it.lowercase() }
 
         return ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, names)
+    }
+
+    // Opens the map so the user can pin where the gym is
+    private fun openMapPicker() {
+        val gymName = gymNameInput.text.toString().trim()
+        val intent = Intent(this, MapPickerActivity::class.java)
+        intent.putExtra("gymName", gymName)   // shown on the pin
+
+        // where should the map start?
+        // 1. the location already picked for this workout
+        // 2. otherwise, where this gym was last time (if you've logged it with a location before)
+        // 3. otherwise MapPickerActivity uses its default (SETU Waterford)
+        val lat = selectedLatitude
+        val lon = selectedLongitude
+        if (lat != null && lon != null) {
+            intent.putExtra("latitude", lat)
+            intent.putExtra("longitude", lon)
+        } else {
+            val sameGym = AppData.workouts.latestWorkoutPerGym()
+                .find { it.gymName.trim().equals(gymName, ignoreCase = true) }
+            val gymLat = sameGym?.latitude
+            val gymLon = sameGym?.longitude
+            if (gymLat != null && gymLon != null) {
+                intent.putExtra("latitude", gymLat)
+                intent.putExtra("longitude", gymLon)
+            }
+        }
+
+        mapPicker.launch(intent)
+    }
+
+    // Shows the picked location (or "No location set") and the right buttons
+    private fun showLocation() {
+        val lat = selectedLatitude
+        val lon = selectedLongitude
+        if (lat != null && lon != null) {
+            locationText.text = getString(R.string.location_value, lat, lon)
+            setLocationButton.text = getString(R.string.change_gym_location)
+            removeLocationButton.visibility = View.VISIBLE
+        } else {
+            locationText.text = getString(R.string.no_location_set)
+            setLocationButton.text = getString(R.string.set_gym_location)
+            removeLocationButton.visibility = View.GONE
+        }
     }
 
     // Asks: take a photo, pick one from the gallery, or remove the current one
@@ -428,5 +520,7 @@ class AddEditActivity : AppCompatActivity() {
         outState.putString("afterPhotoUri", afterPhotoUri)
         outState.putBoolean("choosingBefore", choosingBefore)
         outState.putString("cameraFile", cameraFile?.absolutePath)
+        selectedLatitude?.let { outState.putDouble("latitude", it) }
+        selectedLongitude?.let { outState.putDouble("longitude", it) }
     }
 }

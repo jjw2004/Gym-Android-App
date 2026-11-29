@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".activities.MapListActivity">
+
+    <!-- invisible line 55% of the way down: map above it, gym details below it -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/mapGuideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.55" />
+
+    <TextView
+        android:id="@+id/mapListTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:text="@string/my_gyms"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- same map view as the MapPicker, different id -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapList"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/mapGuideline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mapListTitle" />
+
+    <!-- shown over the map when no workout has a location yet -->
+    <TextView
+        android:id="@+id/mapEmptyText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:background="@color/gym_card"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="@string/no_gyms_on_map"
+        android:textColor="@color/gym_text"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/mapList"
+        app:layout_constraintEnd_toEndOf="@id/mapList"
+        app:layout_constraintStart_toStartOf="@id/mapList"
+        app:layout_constraintTop_toTopOf="@id/mapList"
+        tools:visibility="visible" />
+
+    <!-- details of the tapped gym -->
+
+    <ImageView
+        android:id="@+id/mapImageView"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@color/gym_card"
+        android:contentDescription="@string/gym_photo"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mapGuideline" />
+
+    <TextView
+        android:id="@+id/mapTitleText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:text="@string/tap_a_gym"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/mapImageView"
+        app:layout_constraintTop_toBottomOf="@id/mapGuideline" />
+
+    <TextView
+        android:id="@+id/mapVisitsText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/gym_green"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/mapTitleText"
+        app:layout_constraintStart_toStartOf="@id/mapTitleText"
+        app:layout_constraintTop_toBottomOf="@id/mapTitleText"
+        tools:text="Visits: 4 · Last: 2026-11-28" />
+
+    <TextView
+        android:id="@+id/mapDescText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="4"
+        android:ellipsize="end"
+        android:text="@string/tap_a_gym_hint"
+        android:textColor="@color/gym_text_secondary"
+        app:layout_constraintEnd_toEndOf="@id/mapTitleText"
+        app:layout_constraintStart_toStartOf="@id/mapTitleText"
+        app:layout_constraintTop_toBottomOf="@id/mapVisitsText" />
+
+    <Button
+        android:id="@+id/mapEditButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="8dp"
+        android:enabled="false"
+        android:text="@string/edit_last_workout"
+        app:layout_constraintBottom_toTopOf="@id/mapBackButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/mapBackButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/back_to_menu"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

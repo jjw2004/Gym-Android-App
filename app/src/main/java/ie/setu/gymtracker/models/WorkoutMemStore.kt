@@ -47,7 +47,9 @@ open class WorkoutMemStore : WorkoutStore {
                 date = workout.date,
                 exercises = workout.exercises,
                 beforePhotoUri = workout.beforePhotoUri,
-                afterPhotoUri = workout.afterPhotoUri
+                afterPhotoUri = workout.afterPhotoUri,
+                latitude = workout.latitude,
+                longitude = workout.longitude
             )
             Timber.i("Updated workout id=${workout.id}")
             true
@@ -93,5 +95,23 @@ open class WorkoutMemStore : WorkoutStore {
             .map { e -> e.name } // just the names
             .distinctBy { name -> name.lowercase() } // "Squat" and "squat" count as one
             .sorted()// A to Z
+    }
+
+    // For each gym, returns its most recent workout that has a location.
+    // "Xtreme CSC" and "xtreme csc" count as the same gym
+    override fun latestWorkoutPerGym(): List<WorkoutModel> {
+        return workouts
+            .filter { w -> w.hasLocation() }                    // only workouts we can put on a map
+            .groupBy { w -> w.gymName.trim().lowercase() }      // a map of gym name -> its workouts
+            .values
+            .map { gymWorkouts ->
+                // newest date wins; if two are on the same day, the one logged last (bigger id) wins
+                gymWorkouts.maxWith(compareBy<WorkoutModel>({ it.date }, { it.id }))
+            }
+    }
+
+    // Counts the workouts at this gym, ignoring capitals and extra spaces
+    override fun visitCount(gymName: String): Int {
+        return workouts.count { w -> w.gymName.trim().equals(gymName.trim(), ignoreCase = true) }
     }
 }

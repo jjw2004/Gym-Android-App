@@ -69,4 +69,27 @@
     <string name="choose_from_gallery">Choose from gallery</string>
     <string name="remove_photo">Remove photo</string>
     <string name="no_camera_app">No camera app found</string>
+
+    <!-- gym location (map picker) -->
+    <string name="gym_location">Gym location</string>
+    <string name="set_gym_location">Set Gym Location</string>
+    <string name="change_gym_location">Change Gym Location</string>
+    <string name="remove_location">Remove</string>
+    <string name="no_location_set">No location set</string>
+    <!-- e.g. "52.24596, -7.13954" -->
+    <string name="location_value">%1$.5f, %2$.5f</string>
+    <string name="use_this_location">Use This Location</string>
+    <string name="picker_hint">Tap the map to move the pin to your gym</string>
+    <string name="selected_location">Selected location</string>
+
+    <!-- gym map (map list) -->
+    <string name="gym_map">Gym Map</string>
+    <string name="my_gyms">My Gyms</string>
+    <string name="tap_a_gym">Tap a gym</string>
+    <string name="tap_a_gym_hint">Its details will show here</string>
+    <string name="no_gyms_on_map">No gyms on the map yet - set a gym location when you log a workout</string>
+    <!-- e.g. "Visits: 4 · Last: 2026-11-28" -->
+    <string name="gym_visits">Visits: %1$d · Last: %2$s</string>
+    <string name="edit_last_workout">Edit Last Workout</string>
+    <string name="gym_photo">Latest progress photo at this gym</string>
 </resources>

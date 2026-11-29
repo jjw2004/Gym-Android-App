@@ -35,6 +35,47 @@
             android:layout_marginTop="16dp"
             tools:text="Date: 2026-10-09" />
 
+        <!-- gym location: opens MapPickerActivity -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/gym_location"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/locationText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_location_set"
+            android:textColor="@color/gym_text_secondary" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/setLocationButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="@string/set_gym_location" />
+
+            <!-- only shown once a location has been picked -->
+            <Button
+                android:id="@+id/removeLocationButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/remove_location"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+
         <!-- progress photos: tap a box to take or pick a photo -->
         <TextView
             android:id="@+id/progressPhotosTitle"
