@@ -27,4 +27,10 @@ interface WorkoutStore {
 
     // every exercise name logged so far, no duplicates, A-Z
     fun exerciseNames(): List<String>
+
+    // one workout per gym (the most recent one that has a location) - used to put the gyms on a map
+    fun latestWorkoutPerGym(): List<WorkoutModel>
+
+    // how many workouts have been logged at this gym (any location)
+    fun visitCount(gymName: String): Int
 }

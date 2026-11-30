@@ -21,6 +21,16 @@
             android:name=".activities.WorkoutListActivity"
             android:exported="false" />
 
+        <!-- pick the gym's location on a map (opened from the workout form) -->
+        <activity
+            android:name=".activities.MapPickerActivity"
+            android:exported="false" />
+
+        <!-- every gym you've been to on one map -->
+        <activity
+            android:name=".activities.MapListActivity"
+            android:exported="false" />
+
         <activity
             android:name=".activities.MainActivity"
             android:exported="true">

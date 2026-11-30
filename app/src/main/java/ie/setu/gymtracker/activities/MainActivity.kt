@@ -10,7 +10,7 @@ import timber.log.Timber
 // The menu screen - the first screen you see when the app opens
 class MainActivity : AppCompatActivity() {
 
-    // Shows the menu and makes the two buttons open the other screens
+    // Shows the menu and makes the three buttons open the other screens
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -30,6 +30,14 @@ class MainActivity : AppCompatActivity() {
             Timber.d("Opening workout list")
             startActivity(
                 Intent(this, WorkoutListActivity::class.java)
+            )
+        }
+
+        // open the map of every gym you've been to
+        findViewById<Button>(R.id.gymMapButton).setOnClickListener {
+            Timber.d("Opening gym map")
+            startActivity(
+                Intent(this, MapListActivity::class.java)
             )
         }
 
