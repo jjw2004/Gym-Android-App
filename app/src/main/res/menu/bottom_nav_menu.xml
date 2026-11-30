@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tabs along the bottom of Home, Workouts and Gym Map (see helpers/BottomNav.kt) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_nav_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/nav_workouts"
+        android:icon="@drawable/ic_nav_workouts"
+        android:title="@string/nav_workouts" />
+    <item
+        android:id="@+id/nav_log"
+        android:icon="@drawable/ic_nav_add"
+        android:title="@string/nav_log" />
+    <item
+        android:id="@+id/nav_map"
+        android:icon="@drawable/ic_nav_map"
+        android:title="@string/nav_map" />
+</menu>

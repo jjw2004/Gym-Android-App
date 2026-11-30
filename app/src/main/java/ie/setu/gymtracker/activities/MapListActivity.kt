@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import ie.setu.gymtracker.AppData
 import ie.setu.gymtracker.R
+import ie.setu.gymtracker.helpers.BottomNav
 import ie.setu.gymtracker.helpers.PhotoHelpers
 import ie.setu.gymtracker.models.WorkoutModel
 import org.osmdroid.config.Configuration
@@ -66,9 +67,8 @@ class MapListActivity : AppCompatActivity() {
             )
         }
 
-        findViewById<Button>(R.id.mapBackButton).setOnClickListener {
-            finish()
-        }
+        // the tabs along the bottom (replaces the old "Back to Menu" button)
+        BottomNav.setup(this, findViewById(R.id.bottomNav), R.id.nav_map)
     }
 
     // Puts one marker on the map for every gym.

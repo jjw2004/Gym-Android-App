@@ -8,7 +8,6 @@
     <!-- Workout list -->
     <string name="my_workouts">My Workouts</string>
     <string name="no_workouts">No workouts logged yet.</string>
-    <string name="back_to_menu">Back to Menu</string>
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="no_exercises">(no exercises)</string>
@@ -92,4 +91,10 @@
     <string name="gym_visits">Visits: %1$d · Last: %2$s</string>
     <string name="edit_last_workout">Edit Last Workout</string>
     <string name="gym_photo">Latest progress photo at this gym</string>
+
+    <!-- bottom navigation bar -->
+    <string name="nav_home">Home</string>
+    <string name="nav_workouts">Workouts</string>
+    <string name="nav_log">Log</string>
+    <string name="nav_map">Map</string>
 </resources>
