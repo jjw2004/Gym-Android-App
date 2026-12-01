@@ -1,6 +1,5 @@
-package ie.setu.gymtracker.activities
+package ie.setu.gymtracker.views.home
 
-import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.widget.Button
@@ -10,10 +9,13 @@ import ie.setu.gymtracker.R
 import ie.setu.gymtracker.helpers.BottomNav
 import timber.log.Timber
 
-// The home screen - the first screen you see when the app opens (after the splash screen)
-class MainActivity : AppCompatActivity() {
+// VIEW for the home screen (this used to be MainActivity).
+// It shows the splash screen and the menu, and passes every button tap to
+// HomePresenter - the presenter decides which screen to open
+class HomeView : AppCompatActivity() {
 
-    // Shows the splash screen, then the menu, and makes the buttons open the other screens
+    private lateinit var presenter: HomePresenter
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // must run BEFORE super.onCreate. The Manifest starts this screen with the
         // splash theme (Theme.GymTracker.Starting); this swaps to the normal theme once it's done
@@ -36,35 +38,12 @@ class MainActivity : AppCompatActivity() {
         // (logging and the saved workouts are set up in GymTrackerApp, before any screen opens)
         Timber.i("Main menu started")
 
-        val viewWorkoutsButton =
-            findViewById<Button>(R.id.viewWorkoutsButton)
+        presenter = HomePresenter(this)
 
-        val logWorkoutButton =
-            findViewById<Button>(R.id.logWorkoutButton)
-
-        // open the list of workouts
-        viewWorkoutsButton.setOnClickListener {
-            Timber.d("Opening workout list")
-            startActivity(
-                Intent(this, WorkoutListActivity::class.java)
-            )
-        }
-
-        // open the map of every gym you've been to
-        findViewById<Button>(R.id.gymMapButton).setOnClickListener {
-            Timber.d("Opening gym map")
-            startActivity(
-                Intent(this, MapListActivity::class.java)
-            )
-        }
-
-        // open the form with no id, so it's a new workout
-        logWorkoutButton.setOnClickListener {
-            Timber.d("Opening form to log a new workout")
-            startActivity(
-                Intent(this, AddEditActivity::class.java)
-            )
-        }
+        // the view doesn't decide anything - it just tells the presenter what was tapped
+        findViewById<Button>(R.id.viewWorkoutsButton).setOnClickListener { presenter.doShowWorkouts() }
+        findViewById<Button>(R.id.gymMapButton).setOnClickListener { presenter.doShowGymMap() }
+        findViewById<Button>(R.id.logWorkoutButton).setOnClickListener { presenter.doLogWorkout() }
 
         // the tabs along the bottom
         BottomNav.setup(this, findViewById(R.id.bottomNav), R.id.nav_home)

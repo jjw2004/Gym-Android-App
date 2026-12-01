@@ -6,17 +6,17 @@ import android.content.Intent
 import android.os.Build
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import ie.setu.gymtracker.R
-import ie.setu.gymtracker.activities.AddEditActivity
-import ie.setu.gymtracker.activities.MainActivity
-import ie.setu.gymtracker.activities.MapListActivity
-import ie.setu.gymtracker.activities.WorkoutListActivity
+import ie.setu.gymtracker.views.home.HomeView
+import ie.setu.gymtracker.views.map.GymMapView
+import ie.setu.gymtracker.views.workout.WorkoutView
+import ie.setu.gymtracker.views.workoutlist.WorkoutListView
 import timber.log.Timber
 
 // The bottom navigation bar (Home / Workouts / Log / Map) is on three screens,
 // so the code that makes the tabs work lives here once instead of being copied 3 times.
 //
 // How it works:
-// - Home (MainActivity) is always at the bottom of the back stack
+// - Home (HomeView) is always at the bottom of the back stack
 // - going to Workouts or Map from another tab closes that tab, so Back always takes you Home
 // - "Log" isn't a real tab - it just opens the form for a new workout on top
 object BottomNav {
@@ -38,17 +38,17 @@ object BottomNav {
                 R.id.nav_home -> {
                     // CLEAR_TOP closes every screen above Home, SINGLE_TOP reuses the Home
                     // that's already there instead of making a new one
-                    val intent = Intent(activity, MainActivity::class.java)
+                    val intent = Intent(activity, HomeView::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     open(activity, intent)
                 }
 
-                R.id.nav_workouts -> switchTab(activity, Intent(activity, WorkoutListActivity::class.java))
+                R.id.nav_workouts -> switchTab(activity, Intent(activity, WorkoutListView::class.java))
 
-                R.id.nav_map -> switchTab(activity, Intent(activity, MapListActivity::class.java))
+                R.id.nav_map -> switchTab(activity, Intent(activity, GymMapView::class.java))
 
                 // a new workout: the form opens on top, and Save / Cancel brings you back here
-                R.id.nav_log -> activity.startActivity(Intent(activity, AddEditActivity::class.java))
+                R.id.nav_log -> activity.startActivity(Intent(activity, WorkoutView::class.java))
             }
 
             // false = don't move the green highlight on THIS screen.
@@ -62,7 +62,7 @@ object BottomNav {
     // so the back stack never fills up with old tabs
     private fun switchTab(activity: Activity, intent: Intent) {
         open(activity, intent)
-        if (activity !is MainActivity) {
+        if (activity !is HomeView) {
             activity.finish()
             fadeOnClose(activity)
         }

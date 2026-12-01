@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context=".activities.AddEditActivity">
+    tools:context=".views.workout.WorkoutView">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -35,7 +35,7 @@
             android:layout_marginTop="16dp"
             tools:text="Date: 2026-10-09" />
 
-        <!-- gym location: opens MapPickerActivity -->
+        <!-- gym location: opens EditLocationView -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
