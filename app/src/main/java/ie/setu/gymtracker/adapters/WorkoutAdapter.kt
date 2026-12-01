@@ -16,7 +16,7 @@ import ie.setu.gymtracker.models.WorkoutModel
 import timber.log.Timber
 
 // Adapter for the workout list: makes one row (item_workout.xml) for each workout
-// and fills it in. The listener is WorkoutListActivity - the adapter just tells it
+// and fills it in. The listener is WorkoutListView - the adapter just tells it
 // when a workout should be edited or deleted
 class WorkoutAdapter(
     private var workouts: List<WorkoutModel>,

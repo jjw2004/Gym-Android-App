@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context=".activities.WorkoutListActivity">
+    tools:context=".views.workoutlist.WorkoutListView">
 
     <!-- padding lives here because fitsSystemWindows replaces the root's padding.
          weight 1 = fill the space above the bottom bar -->

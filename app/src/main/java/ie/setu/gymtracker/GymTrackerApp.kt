@@ -5,7 +5,7 @@ import timber.log.Timber
 
 // Runs once when the app starts, BEFORE any screen - whichever screen Android opens first.
 // (Android can close the app while the camera is open and then reopen straight into the form,
-// so setting things up here is safer than in MainActivity)
+// so setting things up here is safer than in HomeView)
 // It's registered in the Manifest with android:name=".GymTrackerApp"
 class GymTrackerApp : Application() {
 

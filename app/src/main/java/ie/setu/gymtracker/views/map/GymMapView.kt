@@ -1,17 +1,16 @@
-package ie.setu.gymtracker.activities
+package ie.setu.gymtracker.views.map
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import ie.setu.gymtracker.AppData
 import ie.setu.gymtracker.R
 import ie.setu.gymtracker.helpers.BottomNav
 import ie.setu.gymtracker.helpers.PhotoHelpers
 import ie.setu.gymtracker.models.WorkoutModel
+import ie.setu.gymtracker.views.editlocation.EditLocationPresenter
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
@@ -19,15 +18,15 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
-import timber.log.Timber
 
-// "My Gyms": every gym you've logged a workout at, on one map (one marker per gym).
-// Tapping a marker fills in the details panel underneath
-// (gym name, number of visits, last workout's exercises and photo)
-class MapListActivity : AppCompatActivity() {
+// VIEW for "My Gyms" (this used to be MapListActivity): every gym you've logged a
+// workout at, on one map. Tapping a marker fills in the details panel underneath.
+// It draws the map and the panel; GymMapPresenter decides which gyms and details to show
+class GymMapView : AppCompatActivity() {
+
+    private lateinit var presenter: GymMapPresenter
 
     private lateinit var mapView: MapView
-
     private lateinit var txtTitle: TextView
     private lateinit var txtVisits: TextView
     private lateinit var txtDescription: TextView
@@ -35,15 +34,14 @@ class MapListActivity : AppCompatActivity() {
     private lateinit var emptyText: TextView
     private lateinit var editButton: Button
 
-    // id of the workout shown in the details panel (null = no gym tapped yet)
-    private var selectedWorkoutId: Long? = null
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         // OSM asks every app to identify itself when downloading map tiles
         Configuration.getInstance().userAgentValue = packageName
         setContentView(R.layout.activity_map_list)
+
+        presenter = GymMapPresenter(this)
 
         // Initialise views
         mapView = findViewById(R.id.mapList)
@@ -58,24 +56,17 @@ class MapListActivity : AppCompatActivity() {
         mapView.setTileSource(TileSourceFactory.MAPNIK)
         mapView.setMultiTouchControls(true)   // pinch to zoom
 
-        // open the gym's last workout in the normal add/edit form
-        editButton.setOnClickListener {
-            val id = selectedWorkoutId ?: return@setOnClickListener
-            Timber.d("Editing workout id=$id from the map")
-            startActivity(
-                Intent(this, AddEditActivity::class.java).putExtra("id", id)
-            )
-        }
+        // open the gym's last workout in the normal workout form
+        editButton.setOnClickListener { presenter.doEditLastWorkout() }
 
-        // the tabs along the bottom (replaces the old "Back to Menu" button)
+        // the tabs along the bottom
         BottomNav.setup(this, findViewById(R.id.bottomNav), R.id.nav_map)
     }
 
-    // Puts one marker on the map for every gym.
-    // Runs every time the screen comes back, so changes made in AddEditActivity show up
-    private fun loadMarkers() {
+    // ---------- the presenter calls these to update the screen ----------
 
-        val gyms = AppData.workouts.latestWorkoutPerGym()
+    /** Puts one marker on the map for every gym, and zooms so they all fit. */
+    fun showGyms(gyms: List<WorkoutModel>) {
 
         // start from a clean map, then add the copyright text + markers again
         mapView.overlays.clear()
@@ -96,9 +87,9 @@ class MapListActivity : AppCompatActivity() {
                 Marker.ANCHOR_BOTTOM
             )
 
-            // Handle marker selection
+            // tapping a marker tells the presenter which gym was picked
             marker.setOnMarkerClickListener { _, _ ->
-                displayGym(workout)
+                presenter.doSelectGym(workout)
                 true   // true = we handled the click, so the default popup doesn't open
             }
 
@@ -106,11 +97,6 @@ class MapListActivity : AppCompatActivity() {
         }
 
         zoomToShowAll(gyms)
-
-        // if a gym was selected before, refresh its details (it may have been edited)
-        val selected = selectedWorkoutId?.let { id -> gyms.find { it.id == id } }
-        if (selected != null) displayGym(selected) else clearGym()
-
         mapView.invalidate()
     }
 
@@ -119,7 +105,9 @@ class MapListActivity : AppCompatActivity() {
         if (gyms.isEmpty()) {
             // nothing to show - default to SETU Waterford
             mapView.controller.setZoom(12.0)
-            mapView.controller.setCenter(GeoPoint(MapPickerActivity.DEFAULT_LAT, MapPickerActivity.DEFAULT_LON))
+            mapView.controller.setCenter(
+                GeoPoint(EditLocationPresenter.DEFAULT_LAT, EditLocationPresenter.DEFAULT_LON)
+            )
             return
         }
 
@@ -140,17 +128,12 @@ class MapListActivity : AppCompatActivity() {
         }
     }
 
-    // Fills the details panel with the tapped gym
-    private fun displayGym(workout: WorkoutModel) {
-        selectedWorkoutId = workout.id
+    /** Fills the details panel with a gym (its latest workout + how many times you've been). */
+    fun showGym(workout: WorkoutModel, visits: Int) {
         editButton.isEnabled = true
 
         txtTitle.text = workout.gymName
-        txtVisits.text = getString(
-            R.string.gym_visits,
-            AppData.workouts.visitCount(workout.gymName),
-            workout.date.toString()
-        )
+        txtVisits.text = getString(R.string.gym_visits, visits, workout.date.toString())
 
         // the exercise names from the last workout, e.g. "Bench Press, Squat"
         txtDescription.text =
@@ -161,9 +144,8 @@ class MapListActivity : AppCompatActivity() {
         PhotoHelpers.showPhoto(imgGym, workout.afterPhotoUri ?: workout.beforePhotoUri, maxSizePx = 360)
     }
 
-    // Nothing selected: show the hint text instead
-    private fun clearGym() {
-        selectedWorkoutId = null
+    /** Nothing selected: show the hint text instead. */
+    fun clearGym() {
         editButton.isEnabled = false
         txtTitle.text = getString(R.string.tap_a_gym)
         txtVisits.text = ""
@@ -171,11 +153,12 @@ class MapListActivity : AppCompatActivity() {
         imgGym.setImageDrawable(null)
     }
 
-    // the map has to be told when the screen is shown/hidden
+    // the map has to be told when the screen is shown/hidden.
+    // The gyms are reloaded every time, so changes made in the workout form show up
     override fun onResume() {
         super.onResume()
         mapView.onResume()
-        loadMarkers()
+        presenter.doLoadGyms()
     }
 
     override fun onPause() {

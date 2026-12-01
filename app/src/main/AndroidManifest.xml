@@ -13,27 +13,27 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GymTracker">
         <activity
-            android:name=".activities.AddEditActivity"
+            android:name=".views.workout.WorkoutView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activities.WorkoutListActivity"
+            android:name=".views.workoutlist.WorkoutListView"
             android:exported="false" />
 
         <!-- pick the gym's location on a map (opened from the workout form) -->
         <activity
-            android:name=".activities.MapPickerActivity"
+            android:name=".views.editlocation.EditLocationView"
             android:exported="false" />
 
         <!-- every gym you've been to on one map -->
         <activity
-            android:name=".activities.MapListActivity"
+            android:name=".views.map.GymMapView"
             android:exported="false" />
 
-        <!-- starts with the splash screen theme - MainActivity switches to the normal theme -->
+        <!-- starts with the splash screen theme - HomeView switches to the normal theme -->
         <activity
-            android:name=".activities.MainActivity"
+            android:name=".views.home.HomeView"
             android:exported="true"
             android:theme="@style/Theme.GymTracker.Starting">
 
