@@ -13,6 +13,7 @@ import ie.setu.gymtracker.AppData
 import ie.setu.gymtracker.R
 import ie.setu.gymtracker.adapters.WorkoutAdapter
 import ie.setu.gymtracker.adapters.WorkoutListener
+import ie.setu.gymtracker.helpers.BottomNav
 import ie.setu.gymtracker.models.WorkoutModel
 import java.time.LocalDate
 import android.widget.EditText
@@ -96,13 +97,8 @@ class WorkoutListActivity : AppCompatActivity() {
 
         recyclerView.adapter = adapter
 
-        val returnButton =
-            findViewById<Button>(R.id.returnButton)
-
-        returnButton.setOnClickListener {
-            // MainActivity is still underneath us, so just close this screen
-            finish()
-        }
+        // the tabs along the bottom (replaces the old "Back to Menu" button)
+        BottomNav.setup(this, findViewById(R.id.bottomNav), R.id.nav_workouts)
     }
 
     // Runs every time this screen comes back into view (e.g. after editing a workout),

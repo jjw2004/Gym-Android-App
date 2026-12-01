@@ -26,4 +26,15 @@
     </style>
 
     <style name="Theme.GymTracker" parent="Base.Theme.GymTracker" />
+
+    <!-- Splash screen (shown while the app starts). Uses the androidx core-splashscreen library,
+         so it looks the same on older Android versions too -->
+    <style name="Theme.GymTracker.Starting" parent="Theme.SplashScreen">
+        <!-- black in dark mode, white in light mode (from values/ or values-night/colors.xml) -->
+        <item name="windowSplashScreenBackground">@color/gym_background</item>
+        <!-- the green dumbbell in the middle -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <!-- the theme to switch to once the splash screen is gone -->
+        <item name="postSplashScreenTheme">@style/Theme.GymTracker</item>
+    </style>
 </resources>
