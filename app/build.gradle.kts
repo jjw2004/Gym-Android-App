@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)   // Firebase - uses app/google-services.json
 }
 
 android {
@@ -42,6 +43,9 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.osmdroid.android)
     implementation(libs.androidx.core.splashscreen)
+    // Firebase Cloud Firestore (cloud database). platform() = use the BoM's versions
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

@@ -1,7 +1,7 @@
 package ie.setu.gymtracker
 
 import android.content.Context
-import ie.setu.gymtracker.models.WorkoutJSONStore
+import ie.setu.gymtracker.models.WorkoutFireStore
 import ie.setu.gymtracker.models.WorkoutStore
 import java.io.File
 
@@ -15,12 +15,13 @@ object AppData {
     lateinit var workouts: WorkoutStore
         private set
 
-    // Creates the store that saves to workouts.json in the app's private storage.
+    // Creates the store: workouts.json on the phone, plus a copy in the cloud (Firebase Firestore).
     // Called once when the app starts (GymTrackerApp)
     fun initialize(context: Context) {
         if (::workouts.isInitialized) return   // already set up - don't load the file twice
 
-        // the type is still the WorkoutStore interface, so the screens didn't need to change
-        workouts = WorkoutJSONStore(File(context.filesDir, "workouts.json"))
+        // the type is still the WorkoutStore interface, so the screens didn't need to change.
+        // (before Firebase this line was: WorkoutJSONStore(File(context.filesDir, "workouts.json")))
+        workouts = WorkoutFireStore(File(context.filesDir, "workouts.json"))
     }
 }

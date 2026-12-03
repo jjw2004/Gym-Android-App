@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "4356404570",
+    "project_id": "mobileappdev-gymapp",
+    "storage_bucket": "mobileappdev-gymapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:4356404570:android:2ab490f4a86adca4e86f63",
+        "android_client_info": {
+          "package_name": "ie.setu.gymtracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdpKcETj-qi3t1OReGZ47WtCtzTPsO86k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
