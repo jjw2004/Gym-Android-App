@@ -11,8 +11,9 @@ import java.time.LocalDate
 
 // A WorkoutMemStore that also saves every workout to a JSON file, so they're still there
 // next time the app opens. All the finding / searching code is reused from WorkoutMemStore -
-// this class only adds loading (when it's created) and saving (after every change)
-class WorkoutJSONStore(private val file: File) : WorkoutMemStore() {
+// this class only adds loading (when it's created) and saving (after every change).
+// "open" so WorkoutFireStore can build on it and add the cloud copy
+open class WorkoutJSONStore(private val file: File) : WorkoutMemStore() {
 
     // Gson turns objects into JSON text and back.
     // It doesn't know how to store a LocalDate, so we tell it: save it as text like "2026-11-16"
@@ -76,8 +77,9 @@ class WorkoutJSONStore(private val file: File) : WorkoutMemStore() {
         Timber.i("Loaded ${workouts.size} workouts from ${file.name}")
     }
 
-    // Writes every workout to the JSON file (replacing what was there)
-    private fun save() {
+    // Writes every workout to the JSON file (replacing what was there).
+    // "protected" so WorkoutFireStore can save after downloading from the cloud
+    protected fun save() {
         file.parentFile?.mkdirs()
         file.writeText(gson.toJson(workouts))
         Timber.d("Saved ${workouts.size} workouts to ${file.name}")

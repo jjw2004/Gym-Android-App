@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.0"
+agp = "9.4.1"
 coreKtx = "1.10.1"
 junit = "4.13.2"
 junitVersion = "1.1.5"
@@ -13,6 +13,8 @@ recyclerview = "1.4.0"
 gson = "2.13.2"
 osmdroid = "6.1.20"
 splashscreen = "1.0.1"
+firebaseBom = "35.2.0"
+googleServices = "4.6.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -28,7 +30,12 @@ androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview"
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 osmdroid-android = { group = "org.osmdroid", name = "osmdroid-android", version.ref = "osmdroid" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
+# Firebase: the "BoM" picks matching versions for every Firebase library, so firestore needs no version of its own
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+# reads app/google-services.json so the app knows which Firebase project to talk to
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 

@@ -15,7 +15,7 @@ class GymTrackerApp : Application() {
         // turn on logging (shows in Logcat)
         Timber.plant(Timber.DebugTree())
 
-        // load the saved workouts from the JSON file
+        // load the saved workouts from the JSON file, then sync with the cloud (Firebase)
         AppData.initialize(this)
 
         Timber.i("GymTracker started")
