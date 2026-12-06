@@ -8,7 +8,6 @@
     <!-- Workout list -->
     <string name="my_workouts">My Workouts</string>
     <string name="no_workouts">No workouts logged yet.</string>
-    <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="no_exercises">(no exercises)</string>
     <!-- e.g. "• Bench Press: 3 x 10 @ 60.0kg" -->

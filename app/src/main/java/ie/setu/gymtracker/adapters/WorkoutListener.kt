@@ -7,9 +7,9 @@ import ie.setu.gymtracker.models.WorkoutModel
 // what editing or deleting actually does - it just calls these
 interface WorkoutListener {
 
-    // Edit button, or tapping the row
+    // tapping the row
     fun onEditWorkout(workout: WorkoutModel)
 
-    // Delete button, or long-pressing the row
+    // long-pressing the row
     fun onDeleteWorkout(workout: WorkoutModel)
 }

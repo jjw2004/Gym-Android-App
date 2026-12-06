@@ -4,7 +4,6 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -44,12 +43,6 @@ class WorkoutAdapter(
 
         val afterThumb: ImageView =
             itemView.findViewById(R.id.afterThumb)
-
-        val editButton: Button =
-            itemView.findViewById(R.id.editButton)
-
-        val deleteButton: Button =
-            itemView.findViewById(R.id.deleteButton)
     }
 
     // Called when the list needs a new empty row - builds it from item_workout.xml
@@ -94,15 +87,8 @@ class WorkoutAdapter(
 
         showThumbs(holder, workout)
 
-        holder.editButton.setOnClickListener {
-            listener.onEditWorkout(workout)
-        }
-
-        holder.deleteButton.setOnClickListener {
-            listener.onDeleteWorkout(workout)
-        }
-
-        // tap anywhere on the row = edit, long-press = delete
+        // the whole row is the button (like the Interfaces lab):
+        // tap = edit, long-press = delete (WorkoutListView asks "are you sure?" first)
         holder.itemView.setOnClickListener {
             Timber.d("Row tapped, workout id=${workout.id}")
             listener.onEditWorkout(workout)
