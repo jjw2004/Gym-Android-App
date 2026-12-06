@@ -170,4 +170,12 @@ class GymMapView : AppCompatActivity() {
         mapView.onDetach()
         super.onDestroy()
     }
+
+    // the phone is running low on memory: throw away the downloaded map tiles
+    // (they're downloaded again when needed) - same as the Layouts lab
+    override fun onLowMemory() {
+        super.onLowMemory()
+        mapView.tileProvider.clearTileCache()
+        mapView.invalidate()
+    }
 }
