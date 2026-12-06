@@ -1,9 +1,7 @@
 package ie.setu.gymtracker.helpers
 
 import android.app.Activity
-import android.app.ActivityOptions
 import android.content.Intent
-import android.os.Build
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import ie.setu.gymtracker.R
 import ie.setu.gymtracker.views.home.HomeView
@@ -64,32 +62,11 @@ object BottomNav {
         open(activity, intent)
         if (activity !is HomeView) {
             activity.finish()
-            fadeOnClose(activity)
         }
     }
 
-    // Starts the screen with a quick fade instead of the normal slide (a screen transition)
+    // Starts the screen (with Android's normal screen animation)
     private fun open(activity: Activity, intent: Intent) {
-        val fade = ActivityOptions.makeCustomAnimation(
-            activity,
-            android.R.anim.fade_in,
-            android.R.anim.fade_out
-        )
-        activity.startActivity(intent, fade.toBundle())
-    }
-
-    // Makes the closing screen fade out too.
-    // Android 14 (API 34) added a new way to do this; older phones use the old way
-    private fun fadeOnClose(activity: Activity) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            activity.overrideActivityTransition(
-                Activity.OVERRIDE_TRANSITION_CLOSE,
-                android.R.anim.fade_in,
-                android.R.anim.fade_out
-            )
-        } else {
-            @Suppress("DEPRECATION")
-            activity.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
-        }
+        activity.startActivity(intent)
     }
 }
